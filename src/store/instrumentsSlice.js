@@ -23,7 +23,11 @@ export const getAllInstruments = createAsyncThunk('instruments/getAll', async (_
 const instrumentSlice = createSlice({
     name:'instruments',
     initialState,
-    reducers:{},
+    reducers:{
+        clearError(state) {
+            return { ...state, error: null };
+        },
+    },
     extraReducers: (builder) => {
         builder
             .addCase(getAllInstruments.pending, (state) => {
@@ -42,4 +46,5 @@ const instrumentSlice = createSlice({
     }
 });
 
+export const { clearError } = instrumentSlice.actions;
 export default instrumentSlice.reducer;

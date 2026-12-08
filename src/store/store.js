@@ -5,7 +5,7 @@ import instrumentsReducer from "./instrumentsSlice"
 const store = configureStore({
     reducer: {
         auth: authReducer,
-        instruments: instrumentsReducer
+        instruments: instrumentsReducer,
     }
 })
 

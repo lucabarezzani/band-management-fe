@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {useNavigate} from 'react-router'
-;import { Form, Button, Alert, Spinner } from 'react-bootstrap';
+import {useNavigate, Link} from 'react-router'
+;import { Form, Button, Alert, Spinner, Row, Col, Card, Toast, ToastContainer } from 'react-bootstrap';
 import { register } from '../../api/auth';
-import { getAllInstruments } from '../../store/instrumentsSlice';
+import { getAllInstruments, clearError } from '../../store/instrumentsSlice';
 
 function validate(values) {
   const errors = {};
@@ -26,12 +26,12 @@ function RegisterForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   
-  const { list, status, error: instrumentsError } = useSelector((state) => state.instruments);
+  const { list, status: instrumentsNetworkStatus, error: instrumentsNetworkError } = useSelector((state) => state.instruments);
 
   useEffect(() => {
-    if (status === 'idle')
+    if (instrumentsNetworkStatus === 'idle')
       dispatch(getAllInstruments());
-  }, [dispatch, status]);
+  }, [dispatch, instrumentsNetworkStatus]);
 
   const [values, setValues] = useState({
     username: '',
@@ -45,6 +45,10 @@ function RegisterForm() {
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const closeToast = () => {
+    dispatch(clearError());
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -67,7 +71,7 @@ function RegisterForm() {
     const valuesToSend = !values.phone ? {...values, phone: null} : {...values} // la validazione sul telefono l'ho già fatta
     try {
       await register(valuesToSend);
-      navigate('/login');
+     { navigate('/login', {state: {registered: true}});}
     } catch (err) {
       setErrors(err.fieldErrors ?? {});
       setSubmitError(err.message);
@@ -77,69 +81,84 @@ function RegisterForm() {
   };
 
   return (
-    <Form noValidate onSubmit={handleSubmit}>
-      {submitError && <Alert variant="danger">{submitError}</Alert>}
-      <Form.Group className="mb-3" controlId="username">
-        <Form.Label>Username</Form.Label>
-        <Form.Control type="text" placeholder="Enter username" name = "username" value={values.username} onChange={handleChange} isInvalid={Boolean(errors.username)} />
-        <Form.Control.Feedback type="invalid">{errors.username}</Form.Control.Feedback>
-      </Form.Group>
+    <Row className="justify-content-center mt-5">
+      {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
+      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
+        <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
+          <Toast.Body className="text-white">{instrumentsNetworkError.message}</Toast.Body>
+        </Toast>
+      </ToastContainer> }
+      <Col md={6} lg={8}>
+        <Card className="shadow-sm">
+          <Card.Body>
+            <Card.Title>Registrazione Musicista</Card.Title>
+            <Form noValidate onSubmit={handleSubmit}>
+              {submitError && <Alert variant="danger">{submitError}</Alert>}
+              <Form.Group className="mb-3" controlId="username">
+                <Form.Label>Username</Form.Label>
+                <Form.Control type="text" placeholder="Username" name = "username" value={values.username} onChange={handleChange} isInvalid={Boolean(errors.username)} />
+                <Form.Control.Feedback type="invalid">{errors.username}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="password">
-        <Form.Label>Password</Form.Label>
-        <Form.Control type="password" placeholder="Password" name="password" value={values.password} onChange={handleChange} isInvalid={Boolean(errors.password)}/>
-        <Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
-      </Form.Group>
+              <Form.Group className="mb-3" controlId="password">
+                <Form.Label>Password</Form.Label>
+                <Form.Control type="password" placeholder="Password" name="password" value={values.password} onChange={handleChange} isInvalid={Boolean(errors.password)}/>
+                <Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="email">
-        <Form.Label>Email</Form.Label>
-        <Form.Control type="email" placeholder="Email" name="email" value={values.email} onChange={handleChange} isInvalid={Boolean(errors.email)}/>
-        <Form.Control.Feedback type="invalid">{errors.email}</Form.Control.Feedback>
-      </Form.Group>
+              <Form.Group className="mb-3" controlId="email">
+                <Form.Label>Email</Form.Label>
+                <Form.Control type="email" placeholder="Email" name="email" value={values.email} onChange={handleChange} isInvalid={Boolean(errors.email)}/>
+                <Form.Control.Feedback type="invalid">{errors.email}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="firstName">
-        <Form.Label>Nome</Form.Label>
-        <Form.Control type="text" placeholder="Nome" name="firstName" value={values.firstName} onChange={handleChange} isInvalid={Boolean(errors.firstName)}/>
-        <Form.Control.Feedback type="invalid">{errors.firstName}</Form.Control.Feedback>
-      </Form.Group>
+              <Form.Group className="mb-3" controlId="firstName">
+                <Form.Label>Nome</Form.Label>
+                <Form.Control type="text" placeholder="Nome" name="firstName" value={values.firstName} onChange={handleChange} isInvalid={Boolean(errors.firstName)}/>
+                <Form.Control.Feedback type="invalid">{errors.firstName}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="lastName">
-        <Form.Label>Cognome</Form.Label>
-        <Form.Control type="text" placeholder="Cognome" name="lastName" value={values.lastName} onChange={handleChange} isInvalid={Boolean(errors.lastName)}/>
-        <Form.Control.Feedback type="invalid">{errors.lastName}</Form.Control.Feedback>
-      </Form.Group>
+              <Form.Group className="mb-3" controlId="lastName">
+                <Form.Label>Cognome</Form.Label>
+                <Form.Control type="text" placeholder="Cognome" name="lastName" value={values.lastName} onChange={handleChange} isInvalid={Boolean(errors.lastName)}/>
+                <Form.Control.Feedback type="invalid">{errors.lastName}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="phone">
-        <Form.Label>Cellulare</Form.Label>
-        <Form.Control type="text" placeholder="Cellulare" name="phone" value={values.phone} onChange={handleChange} isInvalid={Boolean(errors.phone)}/>
-        <Form.Control.Feedback type="invalid">{errors.phone}</Form.Control.Feedback>
-      </Form.Group>
-      
-      <Form.Group className="mb-3" controlId="instrument">
-        <Form.Label>Strumento</Form.Label>
-        <Form.Select aria-label="Strumento" name="instrumentId" value={values.instrumentId} onChange={handleChange} isInvalid={Boolean(errors.instrumentId)}>
-          <option value="">Seleziona uno strumento</option>
-          {
-            list.map((el) => (
-              <option key={el.id} value={el.id}>{el.name}</option>
-            ))
-          }
-        </Form.Select>
-        <Form.Control.Feedback type="invalid">{errors.instrumentId}</Form.Control.Feedback>
-        {status === 'failed' && <Alert variant="danger">{instrumentsError.message}</Alert>}
-      </Form.Group>
+              <Form.Group className="mb-3" controlId="phone">
+                <Form.Label>Cellulare</Form.Label>
+                <Form.Control type="text" placeholder="Cellulare" name="phone" value={values.phone} onChange={handleChange} isInvalid={Boolean(errors.phone)}/>
+                <Form.Control.Feedback type="invalid">{errors.phone}</Form.Control.Feedback>
+              </Form.Group>
+              
+              <Form.Group className="mb-3" controlId="instrument">
+                <Form.Label>Strumento</Form.Label>
+                <Form.Select aria-label="Strumento" name="instrumentId" value={values.instrumentId} onChange={handleChange} isInvalid={Boolean(errors.instrumentId)}>
+                  <option value="">Seleziona uno strumento</option>
+                  {
+                    list.map((el) => (
+                      <option key={el.id} value={el.id}>{el.name}</option>
+                    ))
+                  }
+                </Form.Select>
+                <Form.Control.Feedback type="invalid">{errors.instrumentId}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Button variant="primary" type="submit" disabled={submitting}>
-        {submitting ? (
-          <>
-            <Spinner as="span" animation="border" size="sm" className="me-2" />
-            Registrazione in corso...
-          </>
-        ) : (
-          'Registrati'
-        )}
-      </Button>
-    </Form>
+              <Button variant="primary" type="submit" disabled={submitting}>
+                {submitting ? (
+                  <>
+                    <Spinner as="span" animation="border" size="sm" className="me-2" />
+                    Registrazione in corso...
+                  </>
+                ) : (
+                  'Registrati'
+                )}
+              </Button>
+            </Form>
+            <p>Sei già registrato? <Link to="/login">Accedi</Link></p>
+          </Card.Body>
+        </Card>
+      </Col>
+    </Row>
   )
 }
 

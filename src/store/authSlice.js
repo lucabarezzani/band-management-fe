@@ -46,6 +46,9 @@ const authSlice = createSlice({
         clearAuth() {
             return { token: null, user: null, status: 'idle', error: null };
         },
+        clearError(state) {
+            return {...state, error: null}
+        }
     },
     extraReducers: (builder) => {
         builder
@@ -85,4 +88,5 @@ export const logout = () => (dispatch) => {
     dispatch(clearAuth());
 };
 
+export const { clearError } = authSlice.actions;
 export default authSlice.reducer;

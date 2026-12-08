@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate, useNavigate, Link, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { Form, Button, Alert, Spinner } from 'react-bootstrap';
-import { login } from '../../store/authSlice';
+import { Form, Button, Spinner, Row, Col, Card, ToastContainer, Toast } from 'react-bootstrap';
+import { login, clearError } from '../../store/authSlice';
 
 function validate(values) {
   const errors = {};
@@ -13,6 +13,8 @@ function validate(values) {
 
 function LoginForm() {
 
+  const location = useLocation();
+
   const dispatch = useDispatch();
   const { user, status, error, token } = useSelector((state) => state.auth);
 
@@ -20,6 +22,7 @@ function LoginForm() {
 
   const [values, setValues] = useState({ username: '', password: '' });
   const [errors, setErrors] = useState({});
+  const [showSuccessReg, setShowSuccessReg] = useState(location.state?.registered ?? false);
 
   const loading = status === 'loading';
 
@@ -29,6 +32,15 @@ function LoginForm() {
     // l'errore del campo sparisce mentre l'utente lo corregge
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
+
+  const closeToast = () => {
+    dispatch(clearError());
+  }
+
+  const closeSuccessToast = () => {
+    setShowSuccessReg(false);
+    navigate(location.pathname, { replace: true });
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,30 +69,52 @@ function LoginForm() {
   );
 
   return (
-    <Form noValidate onSubmit={handleSubmit}>
-      {status === 'failed' && error && <Alert variant="danger">{error.message}</Alert>}
-      <Form.Group className="mb-3" controlId="username">
-        <Form.Label>Username</Form.Label>
-        <Form.Control type="text" placeholder="Enter username" name = "username" value={values.username} onChange={handleChange} isInvalid={Boolean(errors.username)} />
-        <Form.Control.Feedback type="invalid">{errors.username}</Form.Control.Feedback>
-      </Form.Group>
+    <Row className="justify-content-center mt-5">
+      {status === 'failed' && error && 
+      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
+        <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
+          <Toast.Body className="text-white">{error.message}</Toast.Body>
+        </Toast>
+      </ToastContainer>
+      }
+      {showSuccessReg && 
+      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
+        <Toast bg="success" delay={5000} show onClose={closeSuccessToast} autohide>
+          <Toast.Body className="text-white">Utente registrato con successo. Benvenuto!</Toast.Body>
+        </Toast>
+      </ToastContainer>}
+      <Col md={6} lg={4}>
+        <Card className="shadow-sm">
+          <Card.Body>
+            <Card.Title>Bentornato</Card.Title>
+            <Form noValidate onSubmit={handleSubmit}>
+              <Form.Group className="mb-3" controlId="username">
+                <Form.Label>Username</Form.Label>
+                <Form.Control type="text" placeholder="Username" name = "username" value={values.username} onChange={handleChange} isInvalid={Boolean(errors.username)} />
+                <Form.Control.Feedback type="invalid">{errors.username}</Form.Control.Feedback>
+              </Form.Group>
 
-      <Form.Group className="mb-3" controlId="password">
-        <Form.Label>Password</Form.Label>
-        <Form.Control type="password" placeholder="Password" name="password" value={values.password} onChange={handleChange} isInvalid={Boolean(errors.password)}/>
-        <Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
-      </Form.Group>
-      <Button variant="primary" type="submit" disabled={loading}>
-        {loading ? (
-          <>
-            <Spinner as="span" animation="border" size="sm" className="me-2" />
-            Accesso in corso...
-          </>
-        ) : (
-          'Accedi'
-        )}
-      </Button>
-    </Form>
+              <Form.Group className="mb-3" controlId="password">
+                <Form.Label>Password</Form.Label>
+                <Form.Control type="password" placeholder="Password" name="password" value={values.password} onChange={handleChange} isInvalid={Boolean(errors.password)}/>
+                <Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
+              </Form.Group>
+              <Button variant="primary" type="submit" disabled={loading} className="w-100">
+                {loading ? (
+                  <>
+                    <Spinner as="span" animation="border" size="sm" className="me-2" />
+                    Accesso in corso...
+                  </>
+                ) : (
+                  'Accedi'
+                )}
+              </Button>
+              <p>Non hai un account? <Link to="/register">Registrati</Link></p>
+            </Form>
+          </Card.Body>
+        </Card>
+      </Col>
+    </Row>
   )
 }
 
