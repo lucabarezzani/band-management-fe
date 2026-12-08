@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Button, Alert, Spinner } from 'react-bootstrap';
 import { login } from '../../store/authSlice';
@@ -13,7 +14,9 @@ function validate(values) {
 function LoginForm() {
 
   const dispatch = useDispatch();
-  const { user, status, error } = useSelector((state) => state.auth);
+  const { user, status, error, token } = useSelector((state) => state.auth);
+
+  const navigate = useNavigate();
 
   const [values, setValues] = useState({ username: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -38,12 +41,20 @@ function LoginForm() {
 
     try {
       await dispatch(login(values)).unwrap();
+      navigate("/");
     } catch (err) {
       setErrors(err.fieldErrors ?? {});
     }
   };
 
-  if (user) return <p>yee loggato!</p>;
+  if (user) return <Navigate to="/" replace/>;
+  if (token && status !== 'failed') return (
+    <div className="d-flex justify-content-center py-5">
+      <Spinner animation="border" role="status">
+        <span className="visually-hidden">Caricamento...</span>
+      </Spinner>
+    </div>
+  );
 
   return (
     <Form noValidate onSubmit={handleSubmit}>
