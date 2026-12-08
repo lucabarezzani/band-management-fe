@@ -3,9 +3,11 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import {useNavigate} from 'react-router';
 
 function App() {
   const [count, setCount] = useState(0)
+  const navigate = useNavigate();
 
   return (
     <>
@@ -27,6 +29,20 @@ function App() {
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
+        </button>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => navigate("/login")}
+        >
+          login
+        </button>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => navigate("/register")}
+        >
+          register
         </button>
       </section>
 
