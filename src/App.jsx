@@ -6,6 +6,9 @@ import RegisterForm from './pages/auth/RegisterForm.jsx';
 import Layout from './layout/Layout.jsx';
 import Home from './pages/Home.jsx';
 import { fetchMe } from './store/authSlice.js';
+import ProtectedRoute from './routes/ProtectedRoute.jsx'
+import RoleRoute from './routes/RoleRoute.jsx';
+import Unauthorized from './pages/errors/Unauthorized.jsx';
 
 function App() {
 
@@ -18,15 +21,18 @@ function App() {
   }, [dispatch,token,user,status]);
   
   return (
-    <>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path='/login' element={<LoginForm />} />
-        <Route path ='/register' element={<RegisterForm />}/>
+        <Route path='login' element={<LoginForm />} />
+        <Route path ='register' element={<RegisterForm />}/>
+        <Route path='unauthorized' element={<Unauthorized />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<RoleRoute />}>
+          </Route>
+        </Route>
       </Route>
     </Routes>
-    </>
   )
 }
 

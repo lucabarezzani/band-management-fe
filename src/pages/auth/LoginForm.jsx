@@ -3,6 +3,7 @@ import { Navigate, useNavigate, Link, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Button, Spinner, Row, Col, Card, ToastContainer, Toast } from 'react-bootstrap';
 import { login, clearError } from '../../store/authSlice';
+import LoadingSpinner from '../../components/LoadingSpinner';
 
 function validate(values) {
   const errors = {};
@@ -60,13 +61,7 @@ function LoginForm() {
   };
 
   if (user) return <Navigate to="/" replace/>;
-  if (token && status !== 'failed') return (
-    <div className="d-flex justify-content-center py-5">
-      <Spinner animation="border" role="status">
-        <span className="visually-hidden">Caricamento...</span>
-      </Spinner>
-    </div>
-  );
+  if (token && status !== 'failed') return <LoadingSpinner />;
 
   return (
     <Row className="justify-content-center mt-5">
