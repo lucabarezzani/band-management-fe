@@ -4,8 +4,10 @@ import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import logo from '../assets/logo.png'
 import { useSelector, useDispatch } from 'react-redux';
-import { NavLink, useNavigate } from 'react-router';
+import { NavLink, useNavigate, Link } from 'react-router';
 import { logout } from '../store/authSlice.js'
+import { PersonCircle } from 'react-bootstrap-icons';
+import { Image } from 'react-bootstrap';
 
 function AppNavbar() {
 
@@ -16,10 +18,6 @@ function AppNavbar() {
   const handleLogout = () => {
     dispatch(logout());
     navigate("/")
-  };
-
-  const gotoProfilo = () => {
-    navigate("/me")
   };
 
   return (
@@ -47,8 +45,24 @@ function AppNavbar() {
               </NavDropdown>
             </Nav>
             <Nav className="ms-auto">
-              <NavDropdown title={user.username} id="profile-dropdown">
-                <NavDropdown.Item onClick={gotoProfilo}>Profilo</NavDropdown.Item>
+              <NavDropdown title={
+                <>
+                  {user.avatarUrl ? (
+                    <Image
+                      src={user.avatarUrl}
+                      roundedCircle
+                      width={32}
+                      height={32}
+                      style={{ objectFit: 'cover' }}
+                      className="me-2"
+                      alt=""
+                    />
+                  ) : (
+                    <PersonCircle size={32} className="me-2" />
+                  )}
+                </>
+              } id="profile-dropdown">
+                <NavDropdown.Item as={Link} to ="/me">Profilo</NavDropdown.Item>
                 <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
               </NavDropdown>
             </Nav>
