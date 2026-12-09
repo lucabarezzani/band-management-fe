@@ -9,6 +9,7 @@ import { fetchMe } from './store/authSlice.js';
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import RoleRoute from './routes/RoleRoute.jsx';
 import Unauthorized from './pages/errors/Unauthorized.jsx';
+import MyProfile from './pages/MyProfile.jsx';
 
 function App() {
 
@@ -28,7 +29,10 @@ function App() {
         <Route path ='register' element={<RegisterForm />}/>
         <Route path='unauthorized' element={<Unauthorized />} />
         <Route element={<ProtectedRoute />}>
-          <Route element={<RoleRoute />}>
+          <Route path='me' element={<MyProfile />} />
+          <Route element={<RoleRoute requiredRole='DIRECTOR'/>}>
+          </Route>
+          <Route element={<RoleRoute requiredRole='ADMIN'/>}>
           </Route>
         </Route>
       </Route>

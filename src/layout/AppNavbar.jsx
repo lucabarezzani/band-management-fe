@@ -18,6 +18,10 @@ function AppNavbar() {
     navigate("/")
   };
 
+  const gotoProfilo = () => {
+    navigate("/me")
+  };
+
   return (
   <Navbar expand="lg" className="bg-body-tertiary">
     <Container>
@@ -44,6 +48,7 @@ function AppNavbar() {
             </Nav>
             <Nav className="ms-auto">
               <NavDropdown title={user.username} id="profile-dropdown">
+                <NavDropdown.Item onClick={gotoProfilo}>Profilo</NavDropdown.Item>
                 <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
               </NavDropdown>
             </Nav>

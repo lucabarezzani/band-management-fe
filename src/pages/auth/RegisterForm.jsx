@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {useNavigate, Link} from 'react-router'
-;import { Form, Button, Alert, Spinner, Row, Col, Card, Toast, ToastContainer } from 'react-bootstrap';
+import {useNavigate, Link} from 'react-router';
+import { Form, Button, Alert, Spinner, Row, Col, Card, Toast, ToastContainer } from 'react-bootstrap';
 import { register } from '../../api/auth';
 import { getAllInstruments, clearError } from '../../store/instrumentsSlice';
 
@@ -9,6 +9,12 @@ function validate(values) {
   const errors = {};
   if (!values.username.trim()) errors.username = 'Lo username è obbligatorio';
   if (!values.password) errors.password = 'La password è obbligatoria';
+  if (values.password && values.password.length < 8) errors.password = 'La password deve contenere almeno 8 caratteri';
+  if (!values.confirmPassword) errors.confirmPassword = 'Conferma la password per procedere';
+  if (values.password && values.confirmPassword && values.password !== values.confirmPassword) {
+    errors.password = 'Le password inserite non coincidono';
+    errors.confirmPassword = 'Le password inserite non coincidono';
+  }
   if (!values.email.trim()) errors.email = "L'email è obbligatoria";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'Formato email non valido';
 
@@ -36,6 +42,7 @@ function RegisterForm() {
   const [values, setValues] = useState({
     username: '',
     password: '',
+    confirmPassword: '',
     email: '',
     firstName: '',
     lastName: '',
@@ -81,13 +88,14 @@ function RegisterForm() {
   };
 
   return (
-    <Row className="justify-content-center mt-5">
-      {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
+    <>
+    {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
       <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
         <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
           <Toast.Body className="text-white">{instrumentsNetworkError.message}</Toast.Body>
         </Toast>
       </ToastContainer> }
+    <Row className="justify-content-center mt-5">
       <Col md={6} lg={8}>
         <Card className="shadow-sm">
           <Card.Body>
@@ -104,6 +112,12 @@ function RegisterForm() {
                 <Form.Label>Password</Form.Label>
                 <Form.Control type="password" placeholder="Password" name="password" value={values.password} onChange={handleChange} isInvalid={Boolean(errors.password)}/>
                 <Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
+              </Form.Group>
+
+               <Form.Group className="mb-3" controlId="confirmPassword">
+                <Form.Label>Conferma Password</Form.Label>
+                <Form.Control type="password" placeholder="Conferma Password" name="confirmPassword" value={values.confirmPassword} onChange={handleChange} isInvalid={Boolean(errors.confirmPassword)}/>
+                <Form.Control.Feedback type="invalid">{errors.confirmPassword}</Form.Control.Feedback>
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="email">
@@ -159,6 +173,7 @@ function RegisterForm() {
         </Card>
       </Col>
     </Row>
+    </>
   )
 }
 
