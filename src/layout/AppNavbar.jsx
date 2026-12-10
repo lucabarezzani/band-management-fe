@@ -8,6 +8,7 @@ import { NavLink, useNavigate, Link } from 'react-router';
 import { logout } from '../store/authSlice.js'
 import { PersonCircle } from 'react-bootstrap-icons';
 import { Image } from 'react-bootstrap';
+import { hasRole } from '../utils/roles';
 
 function AppNavbar() {
 
@@ -32,17 +33,9 @@ function AppNavbar() {
           {user ? (
             <>
             <Nav className="me-auto">
-              <Nav.Link href="#home">Home</Nav.Link><Nav.Link href="#link">Link</Nav.Link><NavDropdown title="Dropdown" id="basic-nav-dropdown1">
-                <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.2">
-                  Another action
-                </NavDropdown.Item>
-                <NavDropdown.Item href="#action/3.3">Something</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item href="#action/3.4">
-                  Separated link
-                </NavDropdown.Item>
-              </NavDropdown>
+              <NavDropdown title="Pezzi" id="basic-nav-dropdown1">
+                  <NavDropdown.Item as={Link} to="/pieces">Elenco Pezzi</NavDropdown.Item>
+                </NavDropdown>
             </Nav>
             <Nav className="ms-auto">
               <NavDropdown title={
@@ -63,6 +56,7 @@ function AppNavbar() {
                 </>
               } id="profile-dropdown">
                 <NavDropdown.Item as={Link} to ="/me">Profilo</NavDropdown.Item>
+                <NavDropdown.Divider />
                 <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
               </NavDropdown>
             </Nav>

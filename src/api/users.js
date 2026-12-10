@@ -12,7 +12,7 @@ export const changeUserPassword = (id, newPassword) =>
 
 export const updateMyAvatar = (file) => {
   const formData = new FormData();
-  formData.append('file', file); // stesso nome del @RequestParam del backend
+  formData.append('file', file);
   return api.put('/users/me/avatar', formData);
 };
 
