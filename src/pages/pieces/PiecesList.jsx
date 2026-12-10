@@ -173,7 +173,7 @@ function PiecesList() {
                   <SortableTh field="title" label="Titolo" sortField={sortField} sortDir={sortDir} onSort={handleSort} />
                   <th>Compositore</th>
                   <th>Arrangiatore</th>
-                  <SortableTh field="durationSeconds" label="Durata" sortField={sortField} sortDir={sortDir} onSort={handleSort} />
+                  <SortableTh field="duration" label="Durata" sortField={sortField} sortDir={sortDir} onSort={handleSort} />
                 </tr>
               </thead>
               <tbody>
