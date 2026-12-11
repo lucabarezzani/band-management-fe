@@ -14,6 +14,8 @@ export const deletePiece = (id) => api.delete(`/pieces/${id}`);
 
 export const getPieces = (filters = {}, signal) => api.get('/pieces', { params: filters, signal });
 
+export const getPiece = (id, signal) => api.get(`/pieces/${id}`, { signal });
+
 export const getPieceParts = (pieceId) => api.get(`/pieces/${pieceId}/parts`);
 
 export const uploadPiecePart = (pieceId, data) => {

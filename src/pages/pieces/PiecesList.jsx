@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table, ToastContainer, Toast, Pagination } from 'react-bootstrap';
 import { Plus, Search } from 'react-bootstrap-icons';
 import { getPieces } from '../../api/pieces';
+import { Link, useNavigate } from 'react-router';
 
 const EMPTY_FILTERS = { title: '', composer: '', arranger: '' };
+
+const toMmSs = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
 function SortableTh({ field, label, sortField, sortDir, onSort }) {
   const active = field === sortField;
@@ -42,6 +45,8 @@ function PiecesList() {
   const [loading, setLoading] = useState(true);
 
   const activeFilters = Object.values(filters).filter(Boolean).length;
+
+  const navigate = useNavigate()
 
  useEffect(() => {
     const controller = new AbortController();
@@ -124,7 +129,7 @@ function PiecesList() {
               </Badge>
             )}
           </Button>
-          <Button variant="primary" title="Nuovo pezzo">
+          <Button variant="primary" title="Nuovo pezzo" onClick={() => navigate('/pieces/new')}>
             <Plus size={20} />
           </Button>
         </Stack>
@@ -181,10 +186,10 @@ function PiecesList() {
                   (page && page.content.length > 0) ?
                     page?.content.map((el) => (
                       <tr key={el.id}>
-                        <td>{el.title}</td>
+                        <td><Link to={`/pieces/${el.id}`}>{el.title}</Link></td>
                         <td>{el.composer}</td>
                         <td>{el.arranger}</td>
-                        <td>{el.durationSeconds}</td>
+                        <td>{toMmSs(el.duration)}</td>
                       </tr>
                     ))
                   : <tr><td colSpan={4} className="text-center text-muted">Nessun pezzo trovato</td></tr>

@@ -11,6 +11,7 @@ import RoleRoute from './routes/RoleRoute.jsx';
 import Unauthorized from './pages/errors/Unauthorized.jsx';
 import MyProfile from './pages/MyProfile.jsx';
 import PiecesList from './pages/pieces/PiecesList.jsx'
+import PieceDetails from './pages/pieces/PieceDetails.jsx';
 
 function App() {
 
@@ -31,9 +32,10 @@ function App() {
         <Route path='unauthorized' element={<Unauthorized />} />
         <Route element={<ProtectedRoute />}>
           <Route path='me' element={<MyProfile />} />
-          <Route path='pieces' element={<PiecesList />} />
           <Route element={<RoleRoute requiredRole='DIRECTOR'/>}>
-{/*            <Route path='pieces/:id' element={<PieceDetails />} />*/}
+            <Route path='pieces' element={<PiecesList />} />
+            <Route path='pieces/new' element={<PieceDetails />} />
+            <Route path='pieces/:id' element={<PieceDetails />} />
           </Route>
           <Route element={<RoleRoute requiredRole='ADMIN'/>}>
           </Route>
