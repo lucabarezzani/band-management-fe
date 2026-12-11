@@ -1,36 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table, ToastContainer, Toast, Pagination } from 'react-bootstrap';
+import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table, ToastContainer, Toast } from 'react-bootstrap';
 import { Plus, Search } from 'react-bootstrap-icons';
 import { getPieces } from '../../api/pieces';
 import { Link, useNavigate } from 'react-router';
+import SortableTh from '../../components/common/SortableTh';
+import PagePagination from '../../components/common/PagePagination';
 
 const EMPTY_FILTERS = { title: '', composer: '', arranger: '' };
 
 const toMmSs = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-
-function SortableTh({ field, label, sortField, sortDir, onSort }) {
-  const active = field === sortField;
-  return (
-    <th role="button" style={{ cursor: 'pointer', userSelect: 'none' }} onClick={() => onSort(field)}>
-      {label}{' '}
-      <span className={active ? '' : 'text-muted'}>
-        {active ? (sortDir === 'asc' ? '▲' : '▼') : '↕'}
-      </span>
-    </th>
-  );
-}
-
-function pageItems(current, total, delta = 2) {
-  const items = [];
-  for (let i = 0; i < total; i++) {
-    if (i === 0 || i === total - 1 || Math.abs(i - current) <= delta) {
-      items.push(i);
-    } else if (items[items.length - 1] !== '...') {
-      items.push('...');
-    }
-  }
-  return items;
-}
 
 function PiecesList() {
 
@@ -95,12 +73,9 @@ function PiecesList() {
   }
 
   const goToPage = (n) => {
-    if (n === pageNumber) return;
     setPageNumber(n);
     setLoading(true);
   };
-
-  const totalPages = Math.max(1, page?.totalPages ?? 0)
 
   return (
     <>
@@ -199,29 +174,7 @@ function PiecesList() {
           </div>
         )}
         {page && (
-        <Pagination className="justify-content-center">
-          <Pagination.Prev
-            disabled={page.first}
-            onClick={() => goToPage(pageNumber - 1)}
-          />
-          {pageItems(pageNumber, totalPages).map((item, i) =>
-            item === '...' ? (
-              <Pagination.Ellipsis key={`e${i}`} disabled />
-            ) : (
-              <Pagination.Item
-                key={item}
-                active={item === pageNumber}
-                onClick={() => goToPage(item)}
-              >
-                {item + 1}
-              </Pagination.Item>
-            )
-          )}
-          <Pagination.Next
-            disabled={pageNumber >= totalPages - 1}
-            onClick={() => goToPage(pageNumber + 1)}
-          />
-        </Pagination>
+        <PagePagination page={page} current={pageNumber} onChange={goToPage} />
       )}
       </Col>
     </Row>

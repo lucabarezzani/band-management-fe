@@ -35,10 +35,16 @@ function AppNavbar() {
             <Nav className="me-auto">
               { hasRole(user, "DIRECTOR") &&
               <NavDropdown title="Pezzi" id="basic-nav-dropdown1">
-                  <NavDropdown.Item as={Link} to="/pieces">Elenco Pezzi</NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to="/pieces/new">Nuovo Pezzo</NavDropdown.Item>
-                </NavDropdown>
+                <NavDropdown.Item as={Link} to="/pieces">Elenco Pezzi</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/pieces/new">Nuovo Pezzo</NavDropdown.Item>
+              </NavDropdown>
               }
+              <NavDropdown title="Eventi" id="basic-nav-dropdown1">
+                <NavDropdown.Item as={Link} to="/events">Prossimi Eventi</NavDropdown.Item>
+                { hasRole(user,"DIRECTOR") &&
+                  <NavDropdown.Item as={Link} to="/events/new">Nuovo Evento</NavDropdown.Item>
+                }
+              </NavDropdown>
             </Nav>
             <Nav className="ms-auto">
               <NavDropdown title={
