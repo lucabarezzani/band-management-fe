@@ -16,6 +16,7 @@ import EventsList from './pages/events/EventsList.jsx';
 import EventEdit from './pages/events/EventEdit.jsx';
 import EventDetails from './pages/events/EventDetails.jsx';
 import EditSetlist from './pages/events/EditSetlist.jsx';
+import ConcertAssignments from './pages/events/ConcertAssignments.jsx';
 
 function App() {
 
@@ -45,6 +46,7 @@ function App() {
             <Route path='events/new' element={<EventEdit />} />
             <Route path='events/:id/edit' element={<EventEdit />} />
             <Route path='events/:id/editSetlist' element={<EditSetlist />} />
+            <Route path='events/:id/assignments' element={<ConcertAssignments />} />
           </Route>
           <Route element={<RoleRoute requiredRole='ADMIN'/>}>
           </Route>

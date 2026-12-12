@@ -30,3 +30,11 @@ export const getResponses = (id, signal) => api.get(`/services/${id}/responses`,
 export const checkQuorum = (id) => api.post(`/services/${id}/quorum-check`);
 
 export const updateSetlist = (id, pieceIds) => api.put(`/concerts/${id}/setlist`, { pieceIds });
+
+export const getPieceAssignments = (id, pieceId, signal) => api.get(`/concerts/${id}/pieces/${pieceId}/assignments`, { signal });
+
+export const updatePieceAssignments = (id, pieceId, assignments) => api.put(`/concerts/${id}/pieces/${pieceId}/assignments`, { assignments });
+
+export const autoAssign = (id) => api.post(`/concerts/${id}/assignments/auto`);
+
+export const confirmAssignments = (id) => api.post(`/concerts/${id}/assignments/confirm`);

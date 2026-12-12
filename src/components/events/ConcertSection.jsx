@@ -61,8 +61,11 @@ function ConcertSection({ eventId }) {
             Scaletta {setlist && `(${toMmSs(setlist.totalDurationSeconds)})`}
           </span>
           <Stack direction="horizontal" gap={2}>
-            { hasRole(user,"DIRECTOR") &&
-            <Button size="sm" variant="primary" onClick={() => navigate(`/events/${eventId}/editSetlist`)}>Modifica Scaletta</Button>
+            { hasRole(user,"DIRECTOR") && 
+            <>
+              <Button size="sm" variant="primary" onClick={() => navigate(`/events/${eventId}/editSetlist`)}>Modifica Scaletta</Button>
+              <Button size="sm" variant="primary" onClick={() => navigate(`/events/${eventId}/assignments`)}>Assegna Parti</Button>
+            </>
             }
             <Button size="sm" variant="outline-secondary" onClick={downloadPdf}
               disabled={downloading || !setlist?.pieces.length}>

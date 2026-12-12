@@ -17,3 +17,5 @@ export const updateMyAvatar = (file) => {
 };
 
 export const deleteMyAvatar = () => api.delete('/users/me/avatar');
+
+export const getUsers = (params, signal) => api.get('/users', { params, signal });
