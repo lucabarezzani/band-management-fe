@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Button, Collapse, Form, Modal, Spinner, Stack, Table } from 'react-bootstrap';
+import { Button, Collapse, Form, Spinner, Stack, Table } from 'react-bootstrap';
 import { Plus } from 'react-bootstrap-icons';
 import PartForm from './PartForm';
 import { MAX_PDF_SIZE } from './PieceForm';
 import { createPart, deletePart, getParts, replacePartPdf } from '../../api/parts';
 import { getAllInstruments, clearError } from '../../store/instrumentsSlice';
 import AlertToast from '../common/AlertToast';
+import ConfirmModal from '../common/ConfirmModal';
 
 function PartsManager({ pieceId }) {
   const [parts, setParts] = useState([]);
@@ -169,19 +170,19 @@ function PartsManager({ pieceId }) {
           )}
         </tbody>
       </Table>
-
-      <Modal show={Boolean(toDelete)} onHide={() => busyId === null && setToDelete(null)} centered>
-        <Modal.Header closeButton={busyId === null}>
-          <Modal.Title>Eliminare la parte?</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {toDelete && <>Stai per eliminare <strong>{instrumentName[toDelete.instrumentId]} {toDelete.voice}</strong>. Verranno rimosse anche le assegnazioni ai musicisti.</>}
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setToDelete(null)} disabled={busyId !== null}>Annulla</Button>
-          <Button variant="danger" onClick={confirmDelete} disabled={busyId !== null}>Elimina</Button>
-        </Modal.Footer>
-      </Modal>
+      
+      <ConfirmModal show={Boolean(toDelete)} 
+        onHide={() => busyId === null && setToDelete(null)}
+        closeButton={busyId === null}
+        title="Eliminare la parte?"
+        message={toDelete && <>Stai per eliminare la parte di <strong>{instrumentName[toDelete.instrumentId]} {toDelete.voice}</strong>. Verranno rimosse anche le assegnazioni ai musicisti.</>}
+        buttons= {
+          <>
+            <Button variant="secondary" onClick={() => setToDelete(null)} disabled={busyId !== null}>Annulla</Button>
+            <Button variant="danger" onClick={confirmDelete} disabled={busyId !== null}>Elimina</Button>
+          </>
+        }
+      />
     </>
   );
 }

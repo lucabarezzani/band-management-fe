@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { Col, Row, Spinner, Modal, Button, Tab, Tabs } from 'react-bootstrap';
+import { Col, Row, Spinner, Button, Tab, Tabs } from 'react-bootstrap';
 import PieceForm from '../../components/pieces/PieceForm';
 import { createPiece, getPiece, updatePiece, uploadScore, deletePiece } from '../../api/pieces';
 import PartsManager from '../../components/pieces/PartsManager';
 import AlertToast from '../../components/common/AlertToast';
+import ConfirmModal from '../../components/common/ConfirmModal';
 
 function PieceDetails() {
   const { id } = useParams();
@@ -78,6 +79,7 @@ function PieceDetails() {
   return (
     <>
       {Boolean(toast) && <AlertToast bg={toast?.bg} closeToast={() => setToast(null)} message={toast?.text} />}
+      {deleteError && <AlertToast bg="danger" closeToast={() => setDeleteError(null)} message={deleteError} />}
 
       <Row className="justify-content-center mt-5">
         <Col md={8} lg={6}>
@@ -101,24 +103,25 @@ function PieceDetails() {
           </Tabs>
         </Col>
       </Row>
-      <Modal show={showDelete} onHide={closeDelete} centered backdrop={deleting ? 'static' : true}>
-        <Modal.Header closeButton={!deleting}>
-          <Modal.Title>Eliminare il pezzo?</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {deleteError && <AlertToast bg="danger" closeToast={() => setDeleteError(null)} message={deleteError} />}
+
+      <ConfirmModal show={showDelete} 
+        onHide={closeDelete}
+        closeButton={!deleting}
+        title="Eliminare il pezzo?"
+        message={<>
           Stai per eliminare <strong>{piece?.title}</strong>.
           Verranno rimosse anche le sue parti, la sua presenza nelle scalette dei concerti e le relative assegnazioni.
-          L'operazione non si può annullare.
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={closeDelete} disabled={deleting}>Annulla</Button>
+          L'operazione non si può annullare.</>}
+        buttons= {
+          <>
+            <Button variant="secondary" onClick={closeDelete} disabled={deleting}>Annulla</Button>
           <Button variant="danger" onClick={confirmDelete} disabled={deleting}>
             {deleting && <Spinner as="span" animation="border" size="sm" className="me-2" />}
             Elimina
           </Button>
-        </Modal.Footer>
-      </Modal>
+          </>
+        }
+      />
     </>
   );
 }
