@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Col, Row, Spinner, Toast, ToastContainer } from 'react-bootstrap';
+import { Col, Row, Spinner } from 'react-bootstrap';
 import EventForm from '../../components/events/EventForm';
 import { createEvent, getEvent, updateEvent } from '../../api/events';
+import AlertToast from '../../components/common/AlertToast';
 
 function EventEdit() {
   const { id } = useParams();
@@ -31,11 +32,8 @@ function EventEdit() {
 
   return (
     <>
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="danger" show={Boolean(error)} onClose={() => setError(null)} delay={5000} autohide>
-          <Toast.Body className="text-white">{error}</Toast.Body>
-        </Toast>
-      </ToastContainer>
+      {Boolean(error) && <AlertToast bg="danger" closeToast={() => setError(null)} message={error} />}
+      
       <Row className="justify-content-center mt-5">
         <Col md={10} lg={8}>
           <h2 className="mb-4">{id ? 'Modifica evento' : 'Nuovo evento'}</h2>

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Button, Collapse, Form, Modal, Spinner, Stack, Table, Toast, ToastContainer } from 'react-bootstrap';
+import { Button, Collapse, Form, Modal, Spinner, Stack, Table } from 'react-bootstrap';
 import { Plus } from 'react-bootstrap-icons';
 import PartForm from './PartForm';
 import { MAX_PDF_SIZE } from './PieceForm';
 import { createPart, deletePart, getParts, replacePartPdf } from '../../api/parts';
 import { getAllInstruments, clearError } from '../../store/instrumentsSlice';
+import AlertToast from '../common/AlertToast';
 
 function PartsManager({ pieceId }) {
   const [parts, setParts] = useState([]);
@@ -54,7 +55,6 @@ function PartsManager({ pieceId }) {
     [parts, instrumentName]
   );
 
-  // --- creazione ---
   const handleCreate = async (data) => {
     try {
       await createPart(pieceId, data);
@@ -70,7 +70,6 @@ function PartsManager({ pieceId }) {
     loadParts();
   };
 
-  // --- sostituzione PDF: un solo campo file nascosto per tutte le righe ---
   const askReplace = (part) => {
     replaceTarget.current = part;
     fileInput.current.value = '';
@@ -96,7 +95,6 @@ function PartsManager({ pieceId }) {
     }
   };
 
-  // --- eliminazione ---
   const confirmDelete = async () => {
     const part = toDelete;
     setBusyId(part.id);
@@ -116,17 +114,9 @@ function PartsManager({ pieceId }) {
 
   return (
     <>
-      {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
-        <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-          <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
-            <Toast.Body className="text-white">{instrumentsNetworkError.message}</Toast.Body>
-          </Toast>
-        </ToastContainer> }
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg={toast?.bg} show={Boolean(toast)} onClose={() => setToast(null)} delay={5000} autohide>
-          <Toast.Body className="text-white">{toast?.text}</Toast.Body>
-        </Toast>
-      </ToastContainer>
+      {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError && 
+      <AlertToast bg="danger" closeToast={closeToast} message={instrumentsNetworkError.message} />}
+      {Boolean(toast) && <AlertToast bg={toast?.bg} closeToast={() => setToast(null)} message={toast?.text} /> }
 
       <Form.Control ref={fileInput} type="file" accept="application/pdf" className="d-none" onChange={handleReplaceFile} />
 

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Form, Alert, Toast, ToastContainer, Button, Spinner } from 'react-bootstrap';
+import { Form, Alert, Button, Spinner } from 'react-bootstrap';
 import { roles } from '../utils/roles';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllInstruments, clearError } from '../store/instrumentsSlice';
+import AlertToast from './common/AlertToast';
 
 function validate(values) {
   const errors = {};
@@ -99,17 +100,8 @@ function UpdateUserDataForm({user, showAdminFields = false, onSave}) {
   return (
     <>
       {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="danger" delay={5000} show onClose={closeErrorToast} autohide>
-          <Toast.Body className="text-white">{instrumentsNetworkError.message}</Toast.Body>
-        </Toast>
-      </ToastContainer> }
-      {success &&  
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="success" delay={5000} show onClose={closeSuccessToast} autohide>
-          <Toast.Body className="text-white">Aggiornamento eseguito con successo!</Toast.Body>
-        </Toast>
-      </ToastContainer> }
+      <AlertToast bg="danger" closeToast={closeErrorToast} message={instrumentsNetworkError.message} />}
+      {success && <AlertToast bg="success" closeToast={closeSuccessToast} message="Aggiornamento eseguito con successo!" />}
 
       <Form noValidate onSubmit={handleSubmit}>
         {submitError && <Alert variant="danger">{submitError}</Alert>}

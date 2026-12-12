@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Button, Card, ListGroup, Spinner, Stack, Toast, ToastContainer } from 'react-bootstrap';
+import { Button, Card, ListGroup, Spinner, Stack } from 'react-bootstrap';
 import { Download } from 'react-bootstrap-icons';
 import { getMyParts, getSetlist, getSetlistPdf } from '../../api/events';
 import { toMmSs } from '../../utils/eventOptions';
 import { useNavigate } from 'react-router'
 import { hasRole } from '../../utils/roles';
 import { useSelector } from 'react-redux';
+import AlertToast from '../common/AlertToast';
 
 function ConcertSection({ eventId }) {
   const [setlist, setSetlist] = useState(null);
@@ -49,12 +50,7 @@ function ConcertSection({ eventId }) {
 
   return (
     <>
-      {error &&
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="danger" delay={5000} show onClose={closeErrorToast} autohide>
-          <Toast.Body className="text-white">{error}</Toast.Body>
-        </Toast>
-      </ToastContainer> }
+      {error && <AlertToast bg="danger" closeToast={closeErrorToast} message={error} />}
       <Card className="mb-3">
         <Card.Header className="d-flex align-items-center">
           <span className="me-auto">

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { Col, Row, Spinner, Toast, ToastContainer, Modal, Alert, Button, Tab, Tabs } from 'react-bootstrap';
+import { Col, Row, Spinner, Modal, Button, Tab, Tabs } from 'react-bootstrap';
 import PieceForm from '../../components/pieces/PieceForm';
 import { createPiece, getPiece, updatePiece, uploadScore, deletePiece } from '../../api/pieces';
 import PartsManager from '../../components/pieces/PartsManager';
+import AlertToast from '../../components/common/AlertToast';
 
 function PieceDetails() {
   const { id } = useParams();
@@ -76,11 +77,7 @@ function PieceDetails() {
 
   return (
     <>
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg={toast?.bg} show={Boolean(toast)} onClose={() => setToast(null)} delay={5000} autohide>
-          <Toast.Body className={toast?.bg === 'warning' ? '' : 'text-white'}>{toast?.text}</Toast.Body>
-        </Toast>
-      </ToastContainer>
+      {Boolean(toast) && <AlertToast bg={toast?.bg} closeToast={() => setToast(null)} message={toast?.text} />}
 
       <Row className="justify-content-center mt-5">
         <Col md={8} lg={6}>
@@ -109,7 +106,7 @@ function PieceDetails() {
           <Modal.Title>Eliminare il pezzo?</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {deleteError && <Alert variant="danger">{deleteError}</Alert>}
+          {deleteError && <AlertToast bg="danger" closeToast={() => setDeleteError(null)} message={deleteError} />}
           Stai per eliminare <strong>{piece?.title}</strong>.
           Verranno rimosse anche le sue parti, la sua presenza nelle scalette dei concerti e le relative assegnazioni.
           L'operazione non si può annullare.

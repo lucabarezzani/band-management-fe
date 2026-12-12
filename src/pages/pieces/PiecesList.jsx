@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table, ToastContainer, Toast } from 'react-bootstrap';
+import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table } from 'react-bootstrap';
 import { Plus, Search } from 'react-bootstrap-icons';
 import { getPieces } from '../../api/pieces';
 import { Link, useNavigate } from 'react-router';
 import SortableTh from '../../components/common/SortableTh';
 import PagePagination from '../../components/common/PagePagination';
 import { toMmSs } from '../../utils/eventOptions';
+import AlertToast from '../../components/common/AlertToast';
 
 const EMPTY_FILTERS = { title: '', composer: '', arranger: '' };
 
@@ -78,13 +79,8 @@ function PiecesList() {
 
   return (
     <>
-    {error && 
-    <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-      <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
-        <Toast.Body className="text-white">{error}</Toast.Body>
-      </Toast>
-    </ToastContainer>
-    }
+    {error && <AlertToast bg="danger" closeToast={closeToast} message={error} />}
+
     <Row className="justify-content-center mt-5">
       <Col md={6} lg={10}>
         <Stack direction="horizontal" gap={2} className="justify-content-end">

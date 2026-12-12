@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {useNavigate, Link} from 'react-router';
-import { Form, Button, Alert, Spinner, Row, Col, Card, Toast, ToastContainer } from 'react-bootstrap';
+import { Form, Button, Spinner, Row, Col, Card } from 'react-bootstrap';
 import { register } from '../../api/auth';
 import { getAllInstruments, clearError } from '../../store/instrumentsSlice';
+import AlertToast from '../../components/common/AlertToast';
 
 function validate(values) {
   const errors = {};
@@ -57,6 +58,10 @@ function RegisterForm() {
     dispatch(clearError());
   }
 
+  const closeSubmitErrorToast = () => {
+    setSubmitError(null);
+  }
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
@@ -90,18 +95,14 @@ function RegisterForm() {
   return (
     <>
     {instrumentsNetworkStatus === 'failed' && instrumentsNetworkError &&  
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="danger" delay={5000} show onClose={closeToast} autohide>
-          <Toast.Body className="text-white">{instrumentsNetworkError.message}</Toast.Body>
-        </Toast>
-      </ToastContainer> }
+    <AlertToast bg="danger" closeToast={closeToast} message={instrumentsNetworkError.message} /> }
     <Row className="justify-content-center mt-5">
       <Col md={6} lg={8}>
         <Card className="shadow-sm">
           <Card.Body>
             <Card.Title>Registrazione Musicista</Card.Title>
             <Form noValidate onSubmit={handleSubmit}>
-              {submitError && <Alert variant="danger">{submitError}</Alert>}
+              {submitError && <AlertToast bg="danger" closeToast={closeSubmitErrorToast} message={submitError} /> }
               <Form.Group className="mb-3" controlId="username">
                 <Form.Label>Username</Form.Label>
                 <Form.Control type="text" placeholder="Username" name = "username" value={values.username} onChange={handleChange} isInvalid={Boolean(errors.username)} />

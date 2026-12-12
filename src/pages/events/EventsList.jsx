@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table, Toast, ToastContainer } from 'react-bootstrap';
+import { Badge, Button, Col, Collapse, Form, Row, Spinner, Stack, Table } from 'react-bootstrap';
 import { Plus, Search } from 'react-bootstrap-icons';
 import { Link, useNavigate } from 'react-router';
 import { getEvents } from '../../api/events';
@@ -8,6 +8,7 @@ import SortableTh from '../../components/common/SortableTh';
 import PagePagination from '../../components/common/PagePagination';
 import { EVENT_TYPES } from '../../utils/eventOptions';
 import { hasRole } from '../../utils/roles';
+import AlertToast from '../../components/common/AlertToast';
 
 
 
@@ -91,11 +92,7 @@ function EventsList() {
 
   return (
     <>
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="danger" show={Boolean(error)} onClose={() => setError(null)} delay={5000} autohide>
-          <Toast.Body className="text-white">{error}</Toast.Body>
-        </Toast>
-      </ToastContainer>
+    { Boolean(error) && <AlertToast bg="danger" closeToast={() => setError(null)} message={error} /> }
 
       <Row className="justify-content-center mt-5">
         <Col md={10}>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Form, Alert, Toast, ToastContainer, Button, Spinner } from 'react-bootstrap';
+import { Form, Button, Spinner } from 'react-bootstrap';
 import { changeMyPassword, changeUserPassword } from '../api/users';
+import AlertToast from './common/AlertToast';
 
 function validate(values, requireOldPassword) {
   const errors = {};
@@ -31,6 +32,10 @@ function ChangePasswordForm({userId = null}) {
 
   const closeSuccessToast = () => {
     setSuccess(false);
+  }
+
+  const closeErrorToast = () => {
+    setSubmitError(null);
   }
 
   const handleChange = (e) => {
@@ -74,13 +79,11 @@ function ChangePasswordForm({userId = null}) {
   return (
     <>
       {success &&  
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="success" delay={5000} show onClose={closeSuccessToast} autohide>
-          <Toast.Body className="text-white">Aggiornamento eseguito con successo!</Toast.Body>
-        </Toast>
-      </ToastContainer> }
+      <AlertToast bg="success" closeToast={closeSuccessToast} message="Aggiornamento eseguito con successo!" />
+      }
       <Form noValidate onSubmit={handleSubmit}>
-        {submitError && <Alert variant="danger">{submitError}</Alert>}
+        {submitError && 
+        <AlertToast bg="danger" closeToast={closeErrorToast} message={submitError} />}
 
         { !userId &&
         <Form.Group className="mb-3" controlId="oldPassword">

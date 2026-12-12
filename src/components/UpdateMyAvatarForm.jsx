@@ -1,8 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Form, Button, Image, Alert, Spinner, ToastContainer, Toast } from 'react-bootstrap';
+import { Form, Button, Image, Spinner } from 'react-bootstrap';
 import { updateMyAvatar, deleteMyAvatar } from '../api/users';
 import { userUpdated } from '../store/authSlice';
+import AlertToast from './common/AlertToast';
 
 const MAX_SIZE = 1 * 1024 * 1024; // 1 MB
 
@@ -80,16 +81,15 @@ function UpdateMyAvatarForm() {
     setSuccess(false);
   }
 
+  const closeErrorToast = () => {
+    setError(false);
+  }
+
   return (
     <>
-    {success &&  
-      <ToastContainer position="top-end" className="p-3" containerPosition="fixed">
-        <Toast bg="success" delay={5000} show onClose={closeSuccessToast} autohide>
-          <Toast.Body className="text-white">Immagine caricata con successo!</Toast.Body>
-        </Toast>
-      </ToastContainer> }
+    {success &&  <AlertToast bg="success" closeToast={closeSuccessToast} message="Immagine caricata con successo!" />}
     <Form onSubmit={handleUpload}>
-      {error && <Alert variant="danger">{error}</Alert>}
+      {error && <AlertToast bg="danger" closeToast={closeErrorToast} message={error} />}
 
       <div className="text-center mb-3">
         {shown ? (
