@@ -14,6 +14,8 @@ import PiecesList from './pages/pieces/PiecesList.jsx'
 import PieceDetails from './pages/pieces/PieceDetails.jsx';
 import EventsList from './pages/events/EventsList.jsx';
 import EventEdit from './pages/events/EventEdit.jsx';
+import EventDetails from './pages/events/EventDetails.jsx';
+import EditSetlist from './pages/events/EditSetlist.jsx';
 
 function App() {
 
@@ -35,11 +37,14 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route path='me' element={<MyProfile />} />
           <Route path='events' element={<EventsList />} />
+          <Route path='events/:id' element={<EventDetails />} />
           <Route element={<RoleRoute requiredRole='DIRECTOR'/>}>
             <Route path='pieces' element={<PiecesList />} />
             <Route path='pieces/new' element={<PieceDetails />} />
             <Route path='pieces/:id' element={<PieceDetails />} />
             <Route path='events/new' element={<EventEdit />} />
+            <Route path='events/:id/edit' element={<EventEdit />} />
+            <Route path='events/:id/editSetlist' element={<EditSetlist />} />
           </Route>
           <Route element={<RoleRoute requiredRole='ADMIN'/>}>
           </Route>

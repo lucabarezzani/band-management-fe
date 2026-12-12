@@ -23,3 +23,4 @@ export const toLocalInput = (iso) => {
 };
 
 export const toInstant = (local) => (local ? new Date(local).toISOString() : null);
+export const toMmSs = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;

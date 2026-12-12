@@ -14,7 +14,7 @@ function WeatherInfo({ eventId }) {
     return () => controller.abort();
   }, [eventId]);
 
-  if (failed) return null;                       // il meteo è un extra: se fallisce non disturba
+  if (failed) return null; //se fallisce amen
   if (!weather) return <Spinner animation="border" size="sm" />;
   if (!weather.available) return <p className="text-muted small mb-0">Meteo non disponibile: {weather.reason}</p>;
 

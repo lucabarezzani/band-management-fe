@@ -14,3 +14,8 @@ export function hasRole(user, requiredRole) {
     const userWeight = rolesWeights[user.role];
     return userWeight >= requiredWeight;
 }
+
+export function getUserRole(user) {
+    if (!user) return;
+    return user.role;
+}

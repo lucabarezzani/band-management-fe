@@ -5,10 +5,9 @@ import { getPieces } from '../../api/pieces';
 import { Link, useNavigate } from 'react-router';
 import SortableTh from '../../components/common/SortableTh';
 import PagePagination from '../../components/common/PagePagination';
+import { toMmSs } from '../../utils/eventOptions';
 
 const EMPTY_FILTERS = { title: '', composer: '', arranger: '' };
-
-const toMmSs = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
 function PiecesList() {
 

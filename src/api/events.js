@@ -24,3 +24,9 @@ export const getMyParts = (id, signal) => api.get(`/concerts/${id}/my-parts`, { 
 export const getMyResponse = (id, signal) => api.get(`/services/${id}/my-response`, { signal });
 
 export const sendMyResponse = (id, data) => api.put(`/services/${id}/my-response`, data);
+
+export const getResponses = (id, signal) => api.get(`/services/${id}/responses`, { signal });
+
+export const checkQuorum = (id) => api.post(`/services/${id}/quorum-check`);
+
+export const updateSetlist = (id, pieceIds) => api.put(`/concerts/${id}/setlist`, { pieceIds });

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Button, Form, Spinner, Stack } from 'react-bootstrap';
+import { toMmSs }  from '../../utils/eventOptions'
 
 export const MAX_PDF_SIZE = 10 * 1024 * 1024;
 const EMPTY = { title: '', composer: '', arranger: '', duration: '' };
 
-const toMmSs = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 const toSeconds = (s) => {
   const m = /^(\d{1,3}):([0-5]\d)$/.exec(s.trim());
   return m ? Number(m[1]) * 60 + Number(m[2]) : null;

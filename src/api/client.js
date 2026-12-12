@@ -61,7 +61,11 @@ async function request(path, { method = 'GET', body, params, auth = true, raw = 
         // 401
         if (res.status === 401 && sendToken) onUnauthorized();
 
-        const message = res.status === 403 ? 'Non autorizzato' : "Errore del server. Contattare l'amministratore";
+        let message;
+        if (res.status === 403) message = 'Non autorizzato'
+        else if (res.status === 400) message = 'Richiesta non accettata dal server. messaggio: ' + data.message;
+        else "Errore del server. Contattare l'amministratore";
+        // 400
         // 500
         throw new ApiError(res.status, message, data?.errors ?? {});
     }
