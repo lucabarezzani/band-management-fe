@@ -19,3 +19,11 @@ export const updateMyAvatar = (file) => {
 export const deleteMyAvatar = () => api.delete('/users/me/avatar');
 
 export const getUsers = (params, signal) => api.get('/users', { params, signal });
+
+export const createUser = (data) => api.post('/users', data);
+
+export const setUserActive = (id, active) => api.patch(`/users/${id}/status`, { active });
+
+export const setUserPassword = (id, newPassword) => api.patch(`/users/${id}/password`, { newPassword });
+
+export const getMyResponses = (params, signal) => api.get('/users/me/responses', { params, signal });

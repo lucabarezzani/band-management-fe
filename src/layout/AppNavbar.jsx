@@ -33,6 +33,10 @@ function AppNavbar() {
           {user ? (
             <>
             <Nav className="me-auto">
+              {hasRole(user,"ADMIN") && (<>
+                <Nav.Link as={NavLink} to="/admin/users">Utenti</Nav.Link>
+                <Nav.Link as={NavLink} to="/admin/instruments">Strumenti</Nav.Link>
+              </>)}
               { hasRole(user, "DIRECTOR") &&
               <NavDropdown title="Pezzi" id="basic-nav-dropdown1">
                 <NavDropdown.Item as={Link} to="/pieces">Elenco Pezzi</NavDropdown.Item>

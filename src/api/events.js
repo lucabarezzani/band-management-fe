@@ -38,3 +38,5 @@ export const updatePieceAssignments = (id, pieceId, assignments) => api.put(`/co
 export const autoAssign = (id) => api.post(`/concerts/${id}/assignments/auto`);
 
 export const confirmAssignments = (id) => api.post(`/concerts/${id}/assignments/confirm`);
+
+export const getServicesAtRisk = (signal) => api.get('/services/at-risk', { signal });

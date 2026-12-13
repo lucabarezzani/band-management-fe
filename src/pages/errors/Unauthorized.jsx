@@ -1,7 +1,8 @@
-import { Navigate } from "react-router";
+import ErrorPage from "../../components/ErrorPage";
 
 function Unauthorized () {
-    return <h1>NON SEI AUTORIZZATO. Ritorna alla <Navigate to="/">Home</Navigate></h1>
+    
+    return <ErrorPage message="Non sei autorizzato a vedere questa pagina." />
 }
 
-export default Unauthorized
+export default Unauthorized;

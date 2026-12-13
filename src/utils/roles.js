@@ -5,7 +5,7 @@ const rolesWeights = {
     "MUSICIAN": 1
 }
 
-export const roles = Object.keys(rolesWeights);
+export const ROLES = Object.keys(rolesWeights);
 
 export function hasRole(user, requiredRole) {
     if (!user) return false;

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Form, Alert, Button, Spinner } from 'react-bootstrap';
-import { roles } from '../utils/roles';
+import { ROLES } from '../utils/roles';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllInstruments, clearError } from '../store/instrumentsSlice';
 import AlertToast from './common/AlertToast';
@@ -15,13 +15,13 @@ function validate(values) {
 
   if (values.phone && !/^\+?[0-9]{6,15}$/.test(values.phone.replace(/\s/g, ''))) errors.phone = 'Numero non valido';
 
-  if (!roles.includes(values.role)) errors.role = 'Ruolo non valido';
+  if (!ROLES.includes(values.role)) errors.role = 'Ruolo non valido';
   
   if (values.role === "MUSICIAN" && !values.instrumentId) errors.instrumentId = 'Seleziona uno strumento';
   return errors;
 }
 
-function UpdateUserDataForm({user, showAdminFields = false, onSave}) {
+function UpdateUserDataForm({user, onSave}) {
 
   const [values, setValues] = useState({
       email: user.email,
@@ -48,13 +48,7 @@ function UpdateUserDataForm({user, showAdminFields = false, onSave}) {
 
     setSubmitError(null);
     setSubmitting(true);
-    const valuesToSend = showAdminFields ? (
-      {
-        ...values,
-        phone: !values.phone ? null : values.phone,
-        instrumentId: !values.instrumentId ? null : values.instrumentId
-      }
-    ) : (
+    const valuesToSend = (
       {
         email: values.email,
         firstName: values.firstName,
@@ -137,7 +131,7 @@ function UpdateUserDataForm({user, showAdminFields = false, onSave}) {
         { values.role === "MUSICIAN" &&
         <Form.Group className="mb-3" controlId="instrument">
           <Form.Label>Strumento</Form.Label>
-          <Form.Select disabled={!showAdminFields} aria-label="Strumento" name="instrumentId" value={values.instrumentId} onChange={handleChange} isInvalid={Boolean(errors.instrumentId)}>
+          <Form.Select disabled aria-label="Strumento" name="instrumentId" value={values.instrumentId} onChange={handleChange} isInvalid={Boolean(errors.instrumentId)}>
             <option value="">Seleziona uno strumento</option>
             {
               list.map((el) => (
@@ -151,10 +145,10 @@ function UpdateUserDataForm({user, showAdminFields = false, onSave}) {
 
         <Form.Group className="mb-3" controlId="role">
           <Form.Label>Ruolo</Form.Label>
-          <Form.Select disabled={!showAdminFields} aria-label="Ruolo" name="role" value={values.role} onChange={handleChange} isInvalid={Boolean(errors.role)}>
+          <Form.Select disabled aria-label="Ruolo" name="role" value={values.role} onChange={handleChange} isInvalid={Boolean(errors.role)}>
             <option value="">Seleziona ruolo</option>
             {
-              roles.map((el) => (
+              ROLES.map((el) => (
                 <option key={el} value={el}>{el}</option>
               ))
             }
