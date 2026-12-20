@@ -1,7 +1,7 @@
 # Band Management - Frontend
 Applicazione web per la gestione di una banda musicale.
 Censisce e gestisce eventi (concerti, prove, servizi), repertorio con  parti per strumento, scalette dei concerti, assegnazione delle parti ai musicisti e visualizzazione delle stesse, raccolta delle presenze ai servizi con quorum di partecipazione. Tramite quest'applicazione, il maestro ha il controllo su ogni aspetto della vita della banda: dalla gestione delle parti per i musicisti fino alle pratiche amministrative e la conferma dei servizi.
-Questo repository contiene il frontend. Il backend (Spring Boot) è in quest'altro: <url>
+Questo repository contiene il frontend. Il backend (Spring Boot) è in quest'altro: https://github.com/lucabarezzani/band-management
 
 ## Tecnologie
 
@@ -9,6 +9,7 @@ Questo repository contiene il frontend. Il backend (Spring Boot) è in quest'alt
 - **Redux Toolkit** (slice + thunk) per lo stato globale: autenticazione e strumenti
 - **React Router** per la navigazione e le rotte protette per ruolo
 - **React Bootstrap** e **react-bootstrap-icons** per l'interfaccia
+- **Leaflet / react-leaflet** con OpenStreetMap per scegliere il luogo degli eventi sulla mappa
 
 ## Requisiti
 
@@ -18,7 +19,7 @@ Questo repository contiene il frontend. Il backend (Spring Boot) è in quest'alt
 ## Installazione e avvio
 
 ```bash
-git clone [url del repo]
+git clone https://github.com/lucabarezzani/band-management-fe
 cd [cartella]
 npm install
 ```

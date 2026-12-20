@@ -4,6 +4,7 @@ import { EVENT_TYPES } from '../../utils/eventOptions';
 import {
   SECTIONS, SERVICE_STATUSES, SERVICE_TYPES, SIAE_STATUSES, UNIFORMS, toInstant, toLocalInput,
 } from '../../utils/eventOptions';
+import LocationPicker from './LocationPicker';
 
 const EMPTY = {
   type: '', title: '', startsAt: '', meetingTime: '', location: '',
@@ -144,8 +145,15 @@ function EventForm({ initialEvent, onSubmit, onDelete }) {
           </Row>
           {field('location', 'Luogo')}
           <Row>
-            <Col>{field('latitude', 'Latitudine', { type: 'number', step: 'any' })}</Col>
-            <Col>{field('longitude', 'Longitudine', { type: 'number', step: 'any' })}</Col>
+            <Form.Group className="mb-3">
+              <Form.Label>Posizione</Form.Label>
+              <LocationPicker
+                latitude={values.latitude}
+                longitude={values.longitude}
+                onChange={(coords) => setValues((v) => ({ ...v, ...coords }))}
+              />
+              {errors.latitude && <div className="text-danger small">{errors.latitude}</div>}
+            </Form.Group>
           </Row>
           <Form.Check className="mb-3" type="switch" id="outdoor" name="outdoor" label="All'aperto"
             checked={values.outdoor} onChange={handleChange} />

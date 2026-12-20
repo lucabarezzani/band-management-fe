@@ -3,7 +3,7 @@ import { Navigate, useNavigate, Link, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { Form, Button, Spinner, Row, Col, Card } from 'react-bootstrap';
 import { login, clearError } from '../../store/authSlice';
-import LoadingSpinner from '../../components/LoadingSpinner';
+import LoadingSpinner from '../../components/common/LoadingSpinner';
 import AlertToast from '../../components/common/AlertToast';
 
 function validate(values) {
